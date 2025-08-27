@@ -1,0 +1,45 @@
+public without sharing class SDO_Service_ContactHighlight_CT {    
+  
+    @auraenabled
+    public static SDO_Service_cqb_wrapperClass getContact(String recId){
+        Id myId = recId;
+        Schema.SObjectType sobjectType = myId.getSObjectType();
+        system.debug('SObjectType is ++++++' + SObjectType);
+        String contactQuery;
+        String myContactId;
+        
+        if (String.valueOf(sobjectType) == 'MessagingSession'){
+            contactQuery = 'EndUserContactId';
+            //Amit updated this for messagingsession for MIAW testing and demo
+            //contactQuery = '0038Y00003b6Nq0QAE'; 
+        } else if (String.valueOf(sobjectType) == 'VoiceCall'){
+            VoiceCall vc = [SELECT ID ,Contact__c FROM VoiceCall Where ID = :recId];
+            if (vc != null){
+               List<Contact> vcContactList = [SELECT ID FROM Contact where Id = :vc.Contact__c];
+                if (vcContactList.size()>0){
+                    myContactId = vcContactList[0].Id;
+                }
+            }
+        }         
+        else {
+            contactQuery = 'ContactId';            
+        }
+        system.debug('contactQuery is ++++++' + contactQuery);
+        if (contactQuery != null){
+            String queryString = 'Select Id, ' + contactQuery + ' from ' + sobjectType + ' Where Id=:recId Limit 1';
+            SObject myRecord = Database.query(queryString);
+            myContactId = String.valueOf(myRecord.get(contactQuery));
+        }
+        
+        User myU;
+        try{
+            myU = [select FullPhotoUrl from User where ContactId=:myContactId Limit 1];
+        } catch(Exception ex){
+            myU = null;
+        }        
+        Contact myC = [Select Id, Name, Title, Salutation from Contact Where Id=:myContactId];
+        SDO_Service_cqb_wrapperClass wc = new SDO_Service_cqb_wrapperClass(myU, myC);
+        return wc;
+    } 
+    
+}
