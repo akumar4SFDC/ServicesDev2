@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Enforce_SLA_Expiration</fullName>
+    <active>true</active>
+    <errorConditionFormula>ISPICKVAL(SLA__c, &quot;Gold&quot;) &amp;&amp; ISBLANK(SLAExpirationDate__c)</errorConditionFormula>
+    <errorMessage>SLA Expiration Date is required for Gold SLA customers.</errorMessage>
+</ValidationRule>
