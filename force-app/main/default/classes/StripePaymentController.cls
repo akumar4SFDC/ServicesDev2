@@ -6,7 +6,9 @@ public with sharing class StripePaymentController {
             HttpRequest req = new HttpRequest();
             req.setEndpoint('callout:Stripe_API/payment_intents'); 
             req.setMethod('POST');
-            req.setHeader('Authorization', 'Bearer ' + 'sk_test_51RxesaQiKmJJDZW9W9tXV2hFfDtUqE7NaevSB91akdIefhxmE199M3ywaPcTOpPpe0js495cvllSG4fJxYYEEy0p00equXPCQZ'); // secret key
+            //req.setHeader('Authorization', 
+            //'Bearer ' + 
+            //'sk_test_51RxesaQiKmJJDZW9W9tXV2hFfDtUqE7NaevSB91akdIefhxmE199M3ywaPcTOpPpe0js495cvllSG4fJxYYEEy0p00equXPCQZ'); // secret key
             req.setHeader('Content-Type', 'application/x-www-form-urlencoded');
             
             String body = 'amount=' + amount +
